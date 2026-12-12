@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENLIGHT Stundendeklaration 2026</title>
+<meta name="claude:search" content="Kleines Formular für die ENLIGHT-Stundendeklaration 2026 der Universität Bern. Man gibt Vorname, Nachname, die besuchten Konferenzen und das monatliche Arbeitsvolumen ein, sieht die Stunden pro Monat und lädt die Declaration of hours worked on a project als PDF herunter. Auch bekannt als Time Declaration, Stundenrapport oder In-kind-Rapport.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+/* Layout: eine Spalte Eingaben, daneben die Monatstabelle als laufende Kontrolle; auf dem Telefon untereinander. */
+:root{--bg:#f4f6f5;--surface:#ffffff;--ink:#17231f;--muted:#5b6b65;--line:#d5ddd9;--accent:#0f6b5c;--accent-ink:#ffffff;--warn:#a23a1e;
+--display:"Source Serif 4",Georgia,serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111816;--surface:#1a2421;--ink:#e8efec;--muted:#9fb0a9;--line:#2f3d38;--accent:#4fc2ad;--accent-ink:#0b1513;--warn:#f0906f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111816;--surface:#1a2421;--ink:#e8efec;--muted:#9fb0a9;--line:#2f3d38;--accent:#4fc2ad;--accent-ink:#0b1513;--warn:#f0906f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+main{max-width:980px;margin:0 auto;padding:28px 16px 48px;display:flex;flex-direction:column;gap:24px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header p{margin:6px 0 0;color:var(--muted);max-width:65ch}
+h1{font-size:1.9rem;line-height:1.2}
+</style>
+<header>
+  <h1>ENLIGHT Stundendeklaration 2026</h1>
+</header>
+
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:18px}
+h2{font-size:1.15rem}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:420px){.row{grid-template-columns:minmax(0,1fr)}}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:500}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+legend{padding:0;margin-bottom:8px;font-size:.88rem;font-weight:500}
+.ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:6px}
+.ev input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.ev .opts{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:4px}
+.ev .opts input{width:13em;max-width:100%;padding:5px 8px}
+.ev b input{width:4.5em;padding:5px 8px;font-weight:400}
+.ev small{display:block;color:var(--muted)}
+.ev select{width:auto;padding:5px 8px}
+.ev b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev input.wp{width:4.8em;padding:5px 8px}
+.list{display:flex;flex-direction:column;gap:10px}
+.list:empty{display:none}
+.xr{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:10px;border:1px solid var(--line);border-radius:6px}
+.xr .f{flex:1 1 10em;min-width:0}
+.xr .f.s{flex:0 0 5.2em}
+.xr .f.m{flex:0 0 8.5em}
+.xr input,.xr select{padding:6px 8px}
+button.add{align-self:flex-start;background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent);padding:8px 12px;font-weight:500}
+button.rm{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);padding:6px 10px;font-weight:500}
+.hint a{color:var(--accent)}
+.hint{font-size:.85rem;color:var(--muted);margin:0}
+</style>
+<div class="cols">
+<form class="card" id="form" novalidate>
+  <h2>Angaben</h2>
+  <div class="row">
+    <label class="f" for="vorname">Vorname<input type="text" id="vorname" autocomplete="given-name"></label>
+    <label class="f" for="nachname">Nachname<input type="text" id="nachname" autocomplete="family-name"></label>
+  </div>
+  <div class="row">
+    <label class="f" for="funktion">Funktion<input type="text" id="funktion" placeholder="z. B. Digital Officer Lehre"></label>
+    <label class="f" for="wp">Work Package<input type="text" id="wp" value="WP5"></label>
+  </div>
+
+  <fieldset>
+    <legend>An welchen Konferenzen warst du 2026 vor Ort?</legend>
+    <div class="ev">
+      <input type="checkbox" id="ev-mid">
+      <label for="ev-mid">Mid-Year Meeting Galway<small>3.–5. Juni 2026</small></label>
+      <input type="text" class="wp" id="ev-mid-wp" aria-label="Work Package Mid-Year Meeting">
+      <b>25 h</b>
+    </div>
+    <div class="ev">
+      <input type="checkbox" id="ev-gen">
+      <label for="ev-gen">General Meeting Ghent<small>18.–19. November 2026</small></label>
+      <input type="text" class="wp" id="ev-gen-wp" aria-label="Work Package General Meeting">
+      <b>25 h</b>
+    </div>
+    <div class="ev">
+      <input type="checkbox" id="ev-tl">
+      <label for="ev-tl">T&amp;L Conference Bern<small>22.–24. Oktober 2026</small></label>
+      <input type="text" class="wp" id="ev-tl-wp" aria-label="Work Package T&amp;L Conference">
+      <b>15 h</b>
+    </div>
+    <div class="list" id="xm"></div>
+    <button type="button" class="add" id="add-m">Zusätzliches Meeting hinzufügen</button>
+    <p class="hint">Pauschale pro physischem Meeting: 1.5 Tage + 2 × 1 h Dinner + 1 h Vorbereitung + 10 h Hin- und Rückreise. Die T&amp;L Conference fand 2026 in Bern statt und zählt deshalb 15 h statt 29 h. Das Work Package ist aus dem Feld oben übernommen und lässt sich pro Meeting ändern.</p>
+  </fieldset>
+
+  <label class="f" for="monat">Geschätztes Arbeitsvolumen für Sitzungen usw. pro Monat (Stunden)
+    <input type="number" id="monat" value="3" min="0" max="200" step="0.5" inputmode="decimal">
+  </label>
+  <p class="hint">Beispiel 3 h: 1 Meeting pro Monat plus je 1 h Vor- und Nachbereitung. Der Wert gilt für alle zwölf Monate.</p>
+
+  <div class="list" id="xe"></div>
+  <button type="button" class="add" id="add-e">Aufwand pro Monat aufführen</button>
+
+  <fieldset>
+    <legend>Koordination (Gegenzeichnung)</legend>
+    <div class="row">
+      <label class="f" for="sname">Name<input type="text" id="sname" value="Michaela Soltan"></label>
+      <label class="f" for="srole">Funktion<input type="text" id="srole" value="ENLIGHT Coordinator"></label>
+    </div>
+  </fieldset>
+</form>
+
+<style>
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);font-size:.93rem}
+th{font-weight:500;color:var(--muted);font-size:.82rem}
+td.n,th.n{text-align:right}
+td small{color:var(--muted)}
+tfoot td{font-weight:600;border-bottom:0;font-size:1.05rem}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button.alt{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+button{font:inherit;font-weight:600;color:var(--accent-ink);background:var(--accent);border:0;border-radius:8px;padding:12px 16px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+#msg{margin:0;font-size:.9rem;min-height:1.4em}
+#msg.err{color:var(--warn)}
+</style>
+<section class="card" aria-live="polite">
+  <h2>Stunden pro Monat</h2>
+  <table>
+    <thead><tr><th>Monat</th><th>Zusammensetzung</th><th>WP</th><th class="n">Stunden</th></tr></thead>
+    <tbody id="rows"></tbody>
+    <tfoot><tr><td colspan="3">Total 2026</td><td class="n" id="total"></td></tr></tfoot>
+  </table>
+  <div class="btns"><button type="button" id="pdf">PDF herunterladen</button><button type="button" id="docx" class="alt">Word herunterladen</button></div>
+  <p id="msg"></p>
+  <p class="hint">PDF mit <a href="https://www.switch.ch/sign/">Switch Sign</a> signieren und der Koordination zur Unterschrift freigeben.</p>
+</section>
+</div>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const MONTHS_DE=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const MONTHS_EN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const $=id=>document.getElementById(id);
+const fmt=n=>String(Math.round(n*100)/100);
+
+const num=v=>Math.max(0,parseFloat(String(v).replace(",","."))||0);
+const wpTop=()=>$("wp").value.trim()||"WP5";
+const wpOf=el=>el.value.trim()||wpTop();
+function syncWp(){document.querySelectorAll("input.wp").forEach(el=>{if(!el.dataset.touched)el.value=$("wp").value;});}
+
+let rowSeq=0;
+function addRow(kind){
+  const id=kind+"-"+(++rowSeq),row=document.createElement("div");
+  row.className="xr";row.dataset.kind=kind;
+  const field=(text,el,cls,key)=>{const l=document.createElement("label");l.className="f"+(cls?" "+cls:"");l.htmlFor=id+"-"+key;l.textContent=text;el.id=id+"-"+key;el.dataset.k=key;l.appendChild(el);row.appendChild(l);return el;};
+  const name=document.createElement("input");name.type="text";name.placeholder=kind==="m"?"z. B. Meeting Arbeitsgruppe":"z. B. Vorbereitung Antrag";
+  field(kind==="m"?"Name des Meetings":"Beschreibung",name,"","name");
+  const sel=document.createElement("select");MONTHS_DE.forEach((m,i)=>{const o=document.createElement("option");o.value=i;o.textContent=m;sel.appendChild(o);});
+  field("Monat",sel,"m","month");
+  const h=document.createElement("input");h.type="number";h.min="0";h.max="500";h.step="0.5";h.inputMode="decimal";h.value=kind==="m"?"25":"";
+  field("Stunden",h,"s","h");
+  const wp=document.createElement("input");wp.type="text";wp.className="wp";wp.value=$("wp").value;
+  field("WP",wp,"s","wp");
+  const rm=document.createElement("button");rm.type="button";rm.className="rm";rm.textContent="Entfernen";
+  rm.addEventListener("click",()=>{row.remove();render();});
+  row.appendChild(rm);
+  $(kind==="m"?"xm":"xe").appendChild(row);
+  name.focus();render();
+}
+
+function readForm(){
+  const events=[];
+  const fixed=(id,name,month,h)=>{if($(id).checked)events.push({name,month,h,wp:wpOf($(id+"-wp"))});};
+  fixed("ev-mid","Mid-Year Meeting Galway",5,25);
+  fixed("ev-tl","T&L Conference Bern",9,15);
+  fixed("ev-gen","General Meeting Ghent",10,25);
+  document.querySelectorAll(".xr").forEach(r=>{
+    const g=k=>r.querySelector('[data-k="'+k+'"]');
+    events.push({name:g("name").value.trim()||(r.dataset.kind==="m"?"Zusätzliches Meeting":"Zusatzaufwand"),month:+g("month").value,h:num(g("h").value),wp:wpOf(g("wp"))});
+  });
+  return {first:$("vorname").value.trim(),last:$("nachname").value.trim(),role:$("funktion").value.trim(),wp:wpTop(),sName:$("sname").value.trim(),sRole:$("srole").value.trim(),base:num($("monat").value),events};
+}
+
+function computeHours(d){
+  const months=MONTHS_EN.map((_,i)=>{
+    const items=[{name:"Sitzungen",h:d.base,wp:d.wp},...d.events.filter(e=>e.month===i)];
+    const groups=[];
+    items.forEach(it=>{if(!it.h&&it.name!=="Sitzungen")return;let g=groups.find(x=>x.wp===it.wp);if(!g){g={wp:it.wp,h:0};groups.push(g);}g.h+=it.h;});
+    const shown=groups.filter(g=>g.h>0),use=shown.length?shown:groups.slice(0,1);
+    return {hours:items.reduce((s,it)=>s+it.h,0),hStr:use.map(g=>fmt(g.h)).join("; "),wpStr:use.map(g=>g.wp).join("; "),
+      parts:items.filter(it=>it.h>0||it.name==="Sitzungen").map(it=>fmt(it.h)+" h "+it.name)};
+  });
+  return {months,total:months.reduce((s,m)=>s+m.hours,0)};
+}
+
+function render(){
+  const d=readForm(),c=computeHours(d),tb=$("rows");
+  tb.textContent="";
+  c.months.forEach((m,i)=>{
+    const tr=document.createElement("tr");
+    const a=document.createElement("td");a.textContent=MONTHS_DE[i];
+    const b=document.createElement("td");const s=document.createElement("small");s.textContent=m.parts.join(" + ");b.appendChild(s);
+    const w=document.createElement("td");w.textContent=m.wpStr;
+    const n=document.createElement("td");n.className="n";n.textContent=m.hStr;
+    tr.append(a,b,w,n);tb.appendChild(tr);
+  });
+  $("total").textContent=fmt(c.total)+" h";
+}
+
+// Positionen in Punkt, gemessen in der Word-Vorlage (Arial 9 pt).
+function buildPdf(JsPDF,bg,d,c,today){
+  const W=595.2,H=841.92,doc=new JsPDF({unit:"pt",format:[W,H],compress:true});
+  const put=(t,x,y)=>{if(t)doc.text(String(t),x,y);};
+  const name=d.first+" "+d.last;
+  const ROWS=[452.9,472.1,491.3,510.5,529.7,548.66,567.86,587.06,606.26,625.46,644.42,663.62];
+  doc.addImage(bg[0],"PNG",0,0,W,H,"p1","FAST");
+  doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(0);
+  put(name,199.92,337.7);
+  c.months.forEach((m,i)=>{put(m.hStr,267.36,ROWS[i]);put(m.wpStr,374.16,ROWS[i]);});
+  put(fmt(c.total),267.36,682.82);
+  doc.addPage([W,H]);
+  doc.addImage(bg[1],"PNG",0,0,W,H,"p2","FAST");
+  put(name,298.63,180.5);put(d.role,296.13,213.38);put(today,301.68,312.5);
+  put(d.sName,298.63,386.66);put(d.sRole,296.13,419.54);
+  return doc;
+}
+
+const xmlEsc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[ch]));
+function buildDocx(JSZipCtor,tpl,d,c,today){
+  const pad=n=>String(n).padStart(2,"0"),name=xmlEsc(d.first+" "+d.last);
+  let x=tpl.files["word/document.xml"].t;
+  c.months.forEach((m,i)=>{x=x.replace("H"+pad(i+1)+"H",xmlEsc(m.hStr)).replace("W"+pad(i+1)+"W",xmlEsc(m.wpStr));});
+  x=x.replace("H13H",fmt(c.total)).replace("N1N",name).replace("N2N",name).replace("FUNCF",xmlEsc(d.role)).replace("DATED",today).replace("SNAMES",xmlEsc(d.sName)).replace("SFUNCS",xmlEsc(d.sRole));
+  const zip=new JSZipCtor();
+  for(const [path,f] of Object.entries(tpl.files)){
+    if(path==="word/document.xml")zip.file(path,x);
+    else if(f.b)zip.file(path,f.b,{base64:true});
+    else zip.file(path,f.t);
+  }
+  return zip.generateAsync({type:"blob",compression:"DEFLATE"});
+}
+
+function say(t,err){const m=$("msg");m.textContent=t;m.className=err?"err":"";}
+const getBytes=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u);return new Uint8Array(await r.arrayBuffer());};
+let bgCache=null,tplCache=null;
+const loadBg=()=>bgCache||(bgCache=Promise.all([getBytes("page1.png"),getBytes("page2.png")]).catch(e=>{bgCache=null;throw e;}));
+const loadTpl=()=>tplCache||(tplCache=fetch("template.json").then(r=>{if(!r.ok)throw new Error("template");return r.json();}).catch(e=>{tplCache=null;throw e;}));
+
+let downloads=null;
+const btns=[$("pdf"),$("docx")];
+btns.forEach(b=>b.disabled=true);
+say("Download wird vorbereitet …");
+// Ausserhalb von Claude (z. B. auf GitHub Pages) speichert der Browser die Datei direkt.
+const standalone=!(window.claude&&window.claude.use);
+function browserSave(filename,blob){
+  const a=document.createElement("a"),url=URL.createObjectURL(blob);
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+(async()=>{
+  if(standalone){btns.forEach(b=>b.disabled=false);say("");return;}
+  try{downloads=await window.claude.use("downloads");}catch(e){downloads=null;}
+  if(downloads){btns.forEach(b=>b.disabled=false);say("");}
+  else say("In dieser Ansicht kann die Seite keine Datei speichern. Öffne sie angemeldet in Claude.",true);
+})();
+
+async function exportFile(kind){
+  const d=readForm();
+  if(!d.first||!d.last){say("Bitte Vorname und Nachname ausfüllen.",true);(d.first?$("nachname"):$("vorname")).focus();return;}
+  const now=new Date(),today=[now.getDate(),now.getMonth()+1].map(n=>String(n).padStart(2,"0")).join(".")+"."+now.getFullYear();
+  const c=computeHours(d),safe=d.last.replace(/[^\p{L}\p{N}]+/gu,"")||"Declaration";
+  let blob;
+  try{
+    if(kind==="pdf"){
+      if(!window.jspdf)throw new Error("lib");
+      blob=buildPdf(window.jspdf.jsPDF,await loadBg(),d,c,today).output("blob");
+    }else{
+      if(!window.JSZip)throw new Error("lib");
+      blob=await buildDocx(window.JSZip,await loadTpl(),d,c,today);
+    }
+  }catch(e){say("Die Vorlage konnte nicht geladen werden. Seite neu laden und nochmals versuchen.",true);return;}
+  try{
+    if(downloads)await downloads.save({filename:safe+"_2026."+kind,data:blob});
+    else browserSave(safe+"_2026."+kind,blob);
+    say((kind==="pdf"?"PDF":"Word-Datei")+" gespeichert.");
+  }catch(e){
+    if(e&&e.code==="declined")say("Speichern abgebrochen.");
+    else if(e&&e.code==="rate_limited")say("Es ist noch ein Speicherdialog offen. Kurz warten und nochmals versuchen.",true);
+    else say("Die Datei konnte hier nicht gespeichert werden. Öffne die Seite in einem Browser auf dem Computer.",true);
+  }
+}
+$("pdf").addEventListener("click",()=>exportFile("pdf"));
+$("docx").addEventListener("click",()=>exportFile("docx"));
+
+$("form").addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="wp")syncWp();
+  else if(t.classList&&t.classList.contains("wp"))t.dataset.touched=t.value.trim()?"1":"";
+  render();
+});
+$("add-m").addEventListener("click",()=>addRow("m"));
+$("add-e").addEventListener("click",()=>addRow("e"));
+syncWp();
+$("form").addEventListener("submit",e=>e.preventDefault());
+render();
+</script>
+</body>
+</html>
